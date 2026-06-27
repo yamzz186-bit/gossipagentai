@@ -1,0 +1,143 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-glow: var(--gold-glow);
+  --color-ink: var(--ink);
+  --color-tag-swag: var(--tag-swag);
+  --color-tag-prize: var(--tag-prize);
+  --color-tag-tech: var(--tag-tech);
+  --color-tag-community: var(--tag-community);
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.875rem;
+  --background: oklch(0.995 0.005 95);
+  --foreground: oklch(0.18 0.02 90);
+  --ink: oklch(0.18 0.02 90);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 90);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 90);
+  --primary: oklch(0.82 0.17 88);
+  --primary-foreground: oklch(0.18 0.02 90);
+  --secondary: oklch(0.97 0.02 95);
+  --secondary-foreground: oklch(0.22 0.02 90);
+  --muted: oklch(0.96 0.01 95);
+  --muted-foreground: oklch(0.5 0.02 90);
+  --accent: oklch(0.93 0.13 92);
+  --accent-foreground: oklch(0.18 0.02 90);
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.92 0.02 90);
+  --input: oklch(0.92 0.02 90);
+  --ring: oklch(0.82 0.17 88);
+
+  --gold: oklch(0.82 0.17 88);
+  --gold-soft: oklch(0.94 0.09 92);
+  --gold-glow: oklch(0.88 0.2 90);
+
+  --tag-swag: oklch(0.72 0.2 0);
+  --tag-prize: oklch(0.65 0.18 250);
+  --tag-tech: oklch(0.7 0.17 150);
+  --tag-community: oklch(0.82 0.17 88);
+
+  --gradient-gold: linear-gradient(135deg, oklch(0.92 0.15 92), oklch(0.78 0.19 85));
+  --gradient-sheen: linear-gradient(135deg, oklch(1 0 0), oklch(0.97 0.06 92));
+  --shadow-glow: 0 20px 60px -20px color-mix(in oklab, var(--gold) 45%, transparent);
+  --shadow-soft: 0 10px 40px -10px color-mix(in oklab, var(--ink) 12%, transparent);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body { background: var(--color-background); color: var(--color-foreground); font-family: var(--font-body); }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+@utility glass {
+  background: color-mix(in oklab, white 70%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid color-mix(in oklab, var(--gold) 25%, white);
+  box-shadow: var(--shadow-soft);
+}
+
+@utility glass-gold {
+  background: linear-gradient(135deg, color-mix(in oklab, var(--gold-soft) 70%, white), color-mix(in oklab, white 90%, transparent));
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid color-mix(in oklab, var(--gold) 35%, white);
+  box-shadow: var(--shadow-glow);
+}
+
+@utility gold-glow {
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--gold) 40%, transparent),
+              0 0 30px color-mix(in oklab, var(--gold-glow) 55%, transparent);
+}
+
+@utility text-gradient-gold {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes float-up {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  10% { opacity: 0.8; }
+  100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes spin-rev { to { transform: rotate(-360deg); } }
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, #22c55e 70%, transparent); }
+  50% { box-shadow: 0 0 0 8px color-mix(in oklab, #22c55e 0%, transparent); }
+}
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.particle { animation: float-up linear infinite; }
+.spin-slow { animation: spin-slow 8s linear infinite; }
+.spin-rev { animation: spin-rev 12s linear infinite; }
+.pulse-dot { animation: pulse-dot 1.8s ease-out infinite; }
+.typing-dot { animation: typing-bounce 1.2s infinite ease-in-out; }
+.shimmer {
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--gold) 30%, transparent), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s linear infinite;
+}
